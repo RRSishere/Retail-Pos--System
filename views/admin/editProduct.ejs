@@ -1,0 +1,23 @@
+<form action="/auth/logout" method="POST" style="float: right;">
+  <button type="submit">Logout</button>
+</form>
+<h2>Edit Product</h2>
+
+<form action="/admin/products/edit/<%= product.SKU %>" method="POST">
+  <label>Name:</label>
+  <input type="text" name="name" value="<%= product.name %>" required>
+
+  <label>Price:</label>
+  <input type="number" name="price" value="<%= product.price %>" required>
+
+  <label>Category:</label>
+  <input type="text" name="category" value="<%= product.category %>" required>
+
+  <label>Quantity:</label>
+  <input type="number" name="quantity" value="<%= product.quantity %>" required>
+
+  <label>Discount:</label>
+  <input type="number" name="discount" value="<%= product.discount %>">
+
+  <button type="submit">Update Product</button>
+</form>

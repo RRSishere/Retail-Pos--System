@@ -1,0 +1,37 @@
+<form action="/auth/logout" method="POST" style="float: right;">
+  <button type="submit">Logout</button>
+</form>
+
+<h2>Sale Receipt</h2>
+
+<p><strong>Date:</strong> <%= sale.timestamp.toLocaleString() %></p>
+<p><strong>Sold By:</strong> <%= sale.soldBy.username %></p>
+<p><strong>Payment Type:</strong> <%= sale.paymentType %></p>
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Product</th>
+      <th>Qty</th>
+      <th>Price at Sale</th>
+      <th>Total</th>
+    
+    </tr>
+  </thead>
+  <tbody>
+    <% sale.items.forEach(item => { %>
+      <tr>
+        <td><%= item.product.name %></td>
+        <td><%= item.quantity %></td>
+        <td>₹<%= item.priceAtSale %></td>
+        <td>₹<%= item.priceAtSale * item.quantity %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+<h4>Discount : ₹<%= sale.discount.toFixed(2)%> </h4>
+<h3>Total: ₹<%= sale.total.toFixed(2) %></h3>
+
+<form onsubmit="window.print(); return false;">
+  <button type="submit">Print Receipt</button>
+</form>

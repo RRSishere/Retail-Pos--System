@@ -1,0 +1,25 @@
+<h2>Available Products</h2>
+
+<form method="GET" action="/cashier/products">
+  <input type="text" name="search" value="<%= search %>" placeholder="Search by name...">
+  <button type="submit">Search</button>
+</form>
+
+<table border="1" cellpadding="5">
+  <tr>
+    <th>Name</th>
+    <th>SKU</th>
+    <th>Price</th>
+    <th>Quantity</th>
+    <th>Discount</th>
+  </tr>
+  <% products.forEach(product => { %>
+    <tr>
+      <td><%= product.name %></td>
+      <td><%= product.SKU %></td>
+      <td>₹<%= product.price %></td>
+      <td><%= product.quantity %></td>
+      <td><%= product.discount %> %</td>
+    </tr>
+  <% }) %>
+</table>

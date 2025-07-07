@@ -1,0 +1,19 @@
+<h2>Signup</h2>
+
+<form action="/auth/signup" method="POST">
+  <label>Username:</label>
+  <input type="text" name="username" required>
+
+  <label>Password:</label>
+  <input type="password" name="password" required>
+
+  <label>Role:</label>
+  <select name="role" required>
+    <option value="admin">Admin</option>
+    <option value="cashier">Cashier</option>
+  </select>
+
+  <button type="submit">Signup</button>
+</form>
+
+<p>Already have an account? <a href="/auth/login">Login here</a></p>

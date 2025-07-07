@@ -1,0 +1,39 @@
+<form action="/auth/logout" method="POST" style="float: right;">
+  <button type="submit">Logout</button>
+</form>
+<h2>Sales Analytics</h2>
+
+<form method="GET" action="/admin/sales/analytics">
+  <label>Filter:</label>
+  <select name="filter" onchange="this.form.submit()">
+    <option value="lastWeek" <%= filter === 'lastWeek' ? 'selected' : '' %>>Last Week</option>
+    <option value="lastMonth" <%= filter === 'lastMonth' ? 'selected' : '' %>>Last Month</option>
+    <option value="custom" <%= filter === 'custom' ? 'selected' : '' %>>Custom Date</option>
+  </select>
+
+  <% if (filter === 'custom') { %>
+    <label>From:</label>
+    <input type="date" name="start" value="<%= start %>">
+    <label>To:</label>
+    <input type="date" name="end" value="<%= end %>">
+    <button type="submit">Apply</button>
+  <% } %>
+</form>
+
+<hr>
+
+<h3>Most Sold Products</h3>
+<table border="1" cellpadding="5">
+  <tr>
+    <th>Product</th>
+    <th>Quantity Sold</th>
+  </tr>
+  <% mostSoldProducts.forEach(item => { %>
+    <tr>
+      <td><%= item.name %></td>
+      <td><%= item.totalQuantity %></td>
+    </tr>
+  <% }) %>
+</table>
+
+<h3>Total Sales Amount: ₹<%= totalSalesAmount.toFixed(2) %></h3>

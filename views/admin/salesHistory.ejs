@@ -1,0 +1,57 @@
+<form action="/auth/logout" method="POST" style="float: right;">
+  <button type="submit">Logout</button>
+</form>
+<h2>Sales History</h2>
+
+<form method="GET" action="/admin/sales">
+  <label>Start Date:</label>
+  <input type="date" name="start" required>
+
+  <label>End Date:</label>
+  <input type="date" name="end" required>
+
+  <button type="submit">Filter</button>
+</form>
+<a href="/admin/sales/analytics" style="float: right;">
+  <button>View Sales Analytics</button>
+</a>
+
+
+<table border="1" cellpadding="5" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Sale ID</th>
+      <th>Date</th>
+      <th>Items</th>
+      <th>Total</th>
+      <th>Discount</th>
+      <th>Payment Type</th>
+      <th>Sold By</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% if (sales.length === 0) { %>
+      <tr>
+        <td colspan="7">No sales found for the selected range.</td>
+      </tr>
+    <% } else { %>
+      <% sales.forEach(sale => { %>
+        <tr>
+          <td><%= sale._id %></td>
+          <td><%= new Date(sale.timestamp).toLocaleString() %></td>
+          <td>
+            <ul>
+              <% sale.items.forEach(item => { %>
+                <li><%= item.product?.name || 'Unknown Product' %> (x<%= item.quantity %>)</li>
+              <% }) %>
+            </ul>
+          </td>
+          <td>₹<%= sale.total %></td>
+          <td><%= sale.discount %> </td>
+          <td><%= sale.paymentType %></td>
+          <td><%= sale.soldBy?.username || 'Unknown User' %></td>
+        </tr>
+      <% }) %>
+    <% } %>
+  </tbody>
+</table>
